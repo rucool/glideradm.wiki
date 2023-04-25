@@ -5,6 +5,7 @@ Documentation on creating static images of measured glider geophysical parameter
 # Contents
 - [erddapgraph repository](#erddapgraph-github-repository)
 - [Plotting Scripts](#plotting-scripts)
+    - [Time Series Plots](#time-series)
 
 ## erddapgraph Github repository
 
@@ -12,10 +13,32 @@ Glider geophysical parameter profile and time-series plots are created using the
 
 ## Plotting Scripts
 
-Wrapper scripts for creating the glider geophysical parameter profile and time-series plots for active glider deployments are located in:
+Wrapper scripts for creating the glider geophysical parameter profile and time series plots for active glider deployments are located in:
 
     /home/glideradm/imagery/rucool
 
 and cron logs are written to individual files, containing the name of the wrapper script, can be found in:
 
     /home/glideradm/logs
+
+### Time Series Plots
+
+Time series plots of geophysical parameters are created using the __*create_deployment_timeseries.sh*__ shell script. Full documentation and available options can be found using:
+
+    > create_deployment_timeseries.sh -h
+
+The default behavior of this script is to create full time series plots for all geophysical parameters contained in:
+
+    /home/glideradm/erddapgraph/config/erddap_plot_vars.yml
+
+for all actively deployed gliders:
+
+    > create_deployment_time_series.h
+
+The __-h HOURS__ can be used to plot only the last __HOURS__ of time series data.  For example, to plot time series of the last 48 hours of one or more geophysical parameters:
+
+    > create_deployment_time_series.sh -t 48
+
+One or more deployment names can be specified to plot only the time series from these deployments:
+
+    > create_deployment_time_series.sh DEPLOYMENT_NAME [DEPLOYMENT_NAME2]...
