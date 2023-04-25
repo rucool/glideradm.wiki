@@ -42,3 +42,13 @@ The __-h HOURS__ can be used to plot only the last __HOURS__ of time series data
 One or more deployment names can be specified to plot only the time series from these deployments:
 
     > create_deployment_time_series.sh DEPLOYMENT_NAME [DEPLOYMENT_NAME2]...
+
+The resulting images are written to the deployment data set location:
+
+    /home/coolgroup/slocum/deployments/YYYY/glider-YYYYmmddTHHMM/imagery/erddap/synoptic/timeseries
+
+or:
+
+    /home/coolgroup/slocum/deployments/YYYY/glider-YYYYmmddTHHMM/imagery/erddap/synoptic/latest
+
+The first location is for full time series and the second location is of images written using the __-h HOURS__ option.
