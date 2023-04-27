@@ -10,7 +10,7 @@ Documentation on creating static images of measured glider geophysical parameter
 
 ## erddapgraph Github repository
 
-Glider geophysical parameter profile and time-series plots are created using the [erddapgraph]() repository.
+Glider geophysical parameter profile and time-series plots are created with bash shell script wrappers around python scripts in the [erddapgraph](https://github.com/kerfoot/erddapgraph) repository.
 
 ## Plotting Scripts
 
