@@ -5,7 +5,8 @@ Documentation on creating static images of measured glider geophysical parameter
 # Contents
 - [erddapgraph repository](#erddapgraph-github-repository)
 - [Plotting Scripts](#plotting-scripts)
-    - [Time Series Plots](#time-series)
+    - [Time Series Plots](#time-series-plots)
+    - [Profile Plots](#profile-plots)
 
 ## erddapgraph Github repository
 
@@ -23,9 +24,11 @@ and cron logs are written to individual files, containing the name of the wrappe
 
 ### Time Series Plots
 
-Time series plots of geophysical parameters are created using the __*create_deployment_timeseries.sh*__ shell script. Full documentation and available options can be found using:
+See the most recent [crontab](https://github.com/rucool/glideradm/tree/main/crontabs) for current scheduling.
 
-    > create_deployment_timeseries.sh -h
+Time series plots of geophysical parameters are created using the __*create_deployment_timeseries_erddap_imagery.sh*__ shell script. Full documentation and available options can be found using:
+
+    > create_deployment_timeseries_erddap_imagery.sh -h
 
 The default behavior of this script is to create full time series plots for all geophysical parameters contained in:
 
@@ -33,15 +36,15 @@ The default behavior of this script is to create full time series plots for all 
 
 for all actively deployed gliders:
 
-    > create_deployment_time_series.h
+    > create_deployment_timeseries_erddap_imagery.h
 
 The __-h HOURS__ can be used to plot only the last __HOURS__ of time series data.  For example, to plot time series of the last 48 hours of one or more geophysical parameters:
 
-    > create_deployment_time_series.sh -t 48
+    > create_deployment_timeseries_imagery.sh -t 48
 
 One or more deployment names can be specified to plot only the time series from these deployments:
 
-    > create_deployment_time_series.sh DEPLOYMENT_NAME [DEPLOYMENT_NAME2]...
+    > create_deployment_timeseries_erddap_imagery.sh DEPLOYMENT_NAME [DEPLOYMENT_NAME2]...
 
 The resulting images are written to the deployment data set location:
 
@@ -49,6 +52,40 @@ The resulting images are written to the deployment data set location:
 
 or:
 
-    /home/coolgroup/slocum/deployments/YYYY/glider-YYYYmmddTHHMM/imagery/erddap/synoptic/latest
+    /home/coolgroup/slocum/deployments/YYYY/glider-YYYYmmddTHHMM/imagery/erddap/latest/timeseries
+
+The first location is for full time series and the second location is of images written using the __-h HOURS__ option.
+
+### Profile Plots
+
+See the most recent [crontab](https://github.com/rucool/glideradm/tree/main/crontabs) for current scheduling.
+
+Profile plots of geophysical parameters are created using the __*create_deployment_profile_erddap_imagery.sh*__ shell script. Full documentation and available options can be found using:
+
+    > create_deployment_profile_erddap_imagery.sh -h
+
+The default behavior of this script is to create full profile plots for all geophysical parameters contained in:
+
+    /home/glideradm/erddapgraph/config/erddap_plot_vars.yml
+
+for all actively deployed gliders:
+
+    > create_deployment_profile_erddap_imagery.h
+
+The __-h HOURS__ can be used to plot only the last __HOURS__ of profiles.  For example, to plot the last 48 hours of profiles for one or more geophysical parameters:
+
+    > create_deployment_profile_imagery.sh -t 48
+
+One or more deployment names can be specified to plot only the profiles from these deployments:
+
+    > create_deployment_profile_erddap_imagery.sh DEPLOYMENT_NAME [DEPLOYMENT_NAME2]...
+
+The resulting images are written to the deployment data set location:
+
+    /home/coolgroup/slocum/deployments/YYYY/glider-YYYYmmddTHHMM/imagery/erddap/synoptic/profile
+
+or:
+
+    /home/coolgroup/slocum/deployments/YYYY/glider-YYYYmmddTHHMM/imagery/erddap/latest/profile
 
 The first location is for full time series and the second location is of images written using the __-h HOURS__ option.
