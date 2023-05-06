@@ -16,7 +16,7 @@ Glider geophysical parameter profile and time-series plots are created with bash
 
 Wrapper scripts for creating the glider geophysical parameter profile and time series plots for active glider deployments are located in:
 
-    /home/glideradm/imagery/rucool
+    /home/glideradm/code/imagery/rucool
 
 and cron logs are written to individual files, containing the name of the wrapper script, can be found in:
 
