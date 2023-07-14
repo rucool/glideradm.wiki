@@ -8,6 +8,8 @@ Documentation on fixes for specific issues that crop up in the glider data proce
 
 ## Database Shortcuts
 
+    Added: 2023-07-14 @kerfoot
+
 There are 2 functions defined in the __*glideradm*__ .bash_profile to query the 2 deployment databases for the currently deployed gliders. These functions are accessible once you log in as glideradm:
 
 - __*coolops_deployed*__: displays deployment information for the gliders currently deployed in the old coolops database. This database is __*ONLY*__ used to create the legacy deployment kmz files.
