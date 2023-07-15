@@ -49,5 +49,5 @@ __*IMPORTANT*__: using directory names with whitespaces are a horrible idea and 
         > /home/glideradm/code/slocum/bin2ascii/decompress_dbds.sh -o /tmp/decompress *.ncg
 4. Move the decompressed files from the temporary directory to the source:
 
-        > mv /tmp/decompressed/* .
+        > mv /tmp/decompressed/* . && rmdir /tmp/decompressed;
 
