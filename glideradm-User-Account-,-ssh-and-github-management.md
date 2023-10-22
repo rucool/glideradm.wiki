@@ -7,7 +7,7 @@ Documentation on configuring and using github for repo contributions.
     - [Passwordless authentication](#passwordless-authentication)
     - [Proxy Jumps](#proxy-jumping)
 - [User glideradm](#user-glideradm)
-- [git Personal Access Token Configuration](#git-personal-access-token-configuration)
+- [git Personal Access Token Configuration](#github-personal-access-token-configuration)
 
 ## SSH Tricks
 
