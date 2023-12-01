@@ -22,6 +22,8 @@ The __slocum_gpt__ database contains registered deployments and the parsed surfa
 
 This is done via a cronjob, run as user __kerfoot__:
 
+__TODO: run as user glideradm__
+
         0,5,10,15,20,25,30,36,40,45,50,55 * * * * /home/kerfoot/slocum/rucool/cron-mirrorDsvr.sh;
 
 2. Parse and insert new or modified surface dialog files into the __slocum_gpt__ database:
