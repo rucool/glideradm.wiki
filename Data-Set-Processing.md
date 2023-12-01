@@ -1,4 +1,4 @@
-Discussion and details on the automated and manual glider data processing pipeline for data sets managed by RU-COOL.
+Discussion and details on the automated and manual glider data processing pipeline for data sets managed by RU-COOL. The following discussion pertains to the __glideradm__ user.
 
 # Contents
 - [Background](#background)
@@ -7,6 +7,8 @@ Discussion and details on the automated and manual glider data processing pipeli
 - [Processing Pipeline](#processing-pipeline)
 
 ## Background
+
+
 
 ## Data Set Administration and Management
 
