@@ -40,7 +40,7 @@ Initialize a newly registered deployment by creating the data set location:
 
         5,20,35,50 * * * * /home/glideradm/code/deployments/cron-manage_deployments.sh;
 
-5. Convert and merge any missing .sbd & .tbd files to ASCII:
+5. Convert and merge any missing .sbd & .tbd files to ASCII for all registered active deployments:
  
         15,45 * * * * /home/glideradm/code/deployments/cron-convert_missing_deployment_binaries.sh;
 
