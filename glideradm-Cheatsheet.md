@@ -1,6 +1,7 @@
 glideradm cheatsheet providing quick links and info for working as glideradm to see active deployments and process data sets. The following information and utilities applies to the user __glideradm__.
 
 # Contents
+- [RU-COOL Glider Deployments Status Page](https://marine.rutgers.edu/cool/data/gliders/deployments/)
 - [View deployments in the old coolops database](#view-coolops-deployments)
 - [View deployments in the new sfmc database](#view-sfmc-deployments)
 
