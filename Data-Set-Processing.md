@@ -8,7 +8,9 @@ Discussion and details on the automated and manual glider data processing pipeli
 
 ## Background
 
+All top-level processing scripts can be found in:
 
+    > /home/glideradm/code/proc
 
 ## Data Set Administration and Management
 
