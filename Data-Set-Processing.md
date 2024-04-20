@@ -4,6 +4,7 @@ Discussion and details on the automated and manual glider data processing pipeli
 
 # Contents
 - [Background](#background)
+- [Raw Data File Processing](https://github.com/rucool/glideradm/wiki/Glider-Raw-Data-File-Processing)
 - [Data Set Administration and Management](#data-set-administration-and-management)
 - [Deployments Database](#deployment-database)
 - [Processing Pipeline](#processing-pipeline)
