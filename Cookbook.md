@@ -67,22 +67,22 @@ We need to find a NetCDF file that contains the defined temperature variable.  T
 
 The last 2 files are significantly smaller than the previous 8.  So, let's look at __ru32_20230509T043740Z_sbd.nc__. We can do this using the following script:
 
-    /home/glideradm/code/nc/get_nc_var_defs.sh
+    /home/glideradm/code/ets/scripts/get_nc_var_defs.sh
 
 As with other glideradm scripts, full documentation can be read by typing:
 
-    > /home/glideradm/code/nc/get_nc_var_defs.sh -h
+    > /home/glideradm/code/ets/scripts/get_nc_var_defs.sh -h
 
 The script scans one or more specified NetCDF files and dumps the variable name, data type and _FillValue for all variables in the NetCDF file:
 
-    > /home/glideradm/code/nc/get_nc_var_defs.sh -c -s /home/coolgroup/slocum/deployments/2023/ru32-20230330T1626/data/out/nc/sci-profile/rt/ru32_20230509T043740Z_sbd.nc 2>/dev/null | grep '^temperature,'
+    > /home/glideradm/code/ets/scripts/get_nc_var_defs.sh -c -s /home/coolgroup/slocum/deployments/2023/ru32-20230330T1626/data/out/nc/sci-profile/rt/ru32_20230509T043740Z_sbd.nc 2>/dev/null | grep '^temperature,'
     temperature,float,9.96921e+36f
 
 Copy the ___FillValue__ (3rd column) into the plot.yml file using the syntax shown above and save the file. All subsequent plots will use this ___FillValue__ when creating the imagery.
 
 The __get_nc_var_defs.sh__ script prints these results as valid yaml by default.  We used the -c option to print it as comma-separated value records to make it easier to parse the output, but here's an example of the temperature definition with the default yaml output:
 
-    > /home/glideradm/code/nc/get_nc_var_defs.sh -s /home/coolgroup/slocum/deployments/2023/ru32-20230330T1626/data/out/nc/sci-profile/rt/ru32_20230509T043740Z_sbd.nc 2>/dev/null
+    > /home/glideradm/code/ets/scripts/get_nc_var_defs.sh -s /home/coolgroup/slocum/deployments/2023/ru32-20230330T1626/data/out/nc/sci-profile/rt/ru32_20230509T043740Z_sbd.nc 2>/dev/null
     
     - name: temperature
       dtype: float
