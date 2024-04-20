@@ -6,9 +6,20 @@ __*2024-04-19 - TESTING PHASE*__: This entire process is currently being tested 
 
 # Contents
 
+- [ERDDAP Server Location](#erddap-server-location)
 - [Script Locations](#script-locations)
 - [Data Set XML Location](#data-set-xml-location)
 - [Processing Pipeline](#processing-pipeline)
+
+## ERDDAP Server Location
+
+The [RU-COOL ERDDAP Test Server](http://slocum-test.marine.rutgers.edu/erddap) is located on:
+
+    titanic.marine.rutgers.edu
+
+The ERDDAP catalog file (__*datasets.xml*__) is found in:
+
+    /opt/tds/servers/slocum_test/content/erddap
 
 ## Script Locations
 
