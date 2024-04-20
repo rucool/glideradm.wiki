@@ -1,3 +1,5 @@
+> [Wiki](https://github.com/rucool/glideradm/wiki) ▸ **Data Set Processing**
+
 Discussion and details on the automated and manual glider data processing pipeline for data sets managed by RU-COOL. The following discussion pertains to the __glideradm__ user.
 
 # Contents
