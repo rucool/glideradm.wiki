@@ -7,6 +7,7 @@ Discussion and details on the automated and manual glider data processing pipeli
 - [Data Set Administration and Management](#data-set-administration-and-management)
 - [Deployments Database](#deployment-database)
 - [Processing Pipeline](#processing-pipeline)
+- [Serving Processed Glider Data Sets via ERDDAP](https://github.com/rucool/glideradm/wiki/ERDDAP-Glider-Data-Set-Processing)
 
 ## Background
 
