@@ -85,6 +85,6 @@ Type:
 
 for usage details.
 
-The script runs on the [glideradm arctic crontab](https://github.com/rucool/glideradm/tree/main/crontabs).
+The script runs on the [glideradm arctic crontab](https://github.com/rucool/glideradm/tree/main/crontabs) and creates all missing <dataset /> XML fragment files for all currently deployed gliders.
 
 ### Update the ERDDAP catalog
