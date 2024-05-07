@@ -10,6 +10,7 @@ __*2024-04-19 - TESTING PHASE*__: This entire process is currently being tested 
 - [Script Locations](#script-locations)
 - [Data Set XML Location](#data-set-xml-location)
 - [Processing Pipeline](#processing-pipeline)
+- [Modifying Existing Data Set Configurations](#modifying-existing-data-set-configurations)
 
 ## ERDDAP Server Location
 
@@ -88,3 +89,53 @@ for usage details.
 The script runs on the [glideradm arctic crontab](https://github.com/rucool/glideradm/tree/main/crontabs) and creates all missing <dataset /> XML fragment files for all currently deployed gliders.
 
 ### Update the ERDDAP catalog
+
+All RU-COOL ERDDAP servers are run on:
+
+    titanic.marine.rutgers.edu
+
+The corresponding tomcat instances for each ERDDAP servers are located at:
+
+    /opt/tds/servers
+
+and the corresponding locations of the server logs, flag locations, etc., are located at:
+
+    /opt/tds/tmp
+
+The datasets.xml file, located at:
+
+    /opt/tds/servers/SERVER_NAME/content/erddap/datasets.xml
+
+This file must include a <dataset /> XML fragement for each data set that is to be served. This file is created by concatenating the following files, located in:
+
+    /home/coolgroup/slocum/erddap-xml
+
+1. header.xml: The header of the datasets.xml file
+2. All of the *erddap.xml files describing each data set
+3. footer.xml: The footer of the datasets.xml file
+
+This process is performed by:
+
+    /home/glideradm/proc/erddap/build_erddap_catalog.sh
+
+which is run on the __glideradm titanic crontab__.
+
+__*IMPORTANT*__: This script __MUST__ be run on titanic as the datasets.xml catalog file is found on this server.
+
+The script runs once/hour on the __glideradm titanic crontab__.
+
+### Modifying Existing Data Set Configurations
+
+Since the ERDDAP datasets.xml file is created by [concatenating all existing *erddap.xml files](#update-the-erddap-catalog), any modifications to the XML markup for a single data set can be implemented by editing the corresponding <dataset /> XML snippet contained in the files located in:
+
+    /home/coolgroup/slocum/erddap-xml
+
+The changes will reflected after the [datasets.xml file is updated](#update-the-erddap-catalog). For example, if we want to remove a data set from the current ERDDAP datasets list, we can change the following line in the corresponding <dataset /> XML snippet:
+
+    <dataset type="EDDTableFromNcCFFiles" datasetID="blue-20240422T1450-trajectory-raw-rt" active="true">
+
+to:
+
+    <dataset type="EDDTableFromNcCFFiles" datasetID="blue-20240422T1450-trajectory-raw-rt" active="false">
+
+Once the datasets.xml file is regenerated, the data set will be removed from the list of available data sets after the next major LoadDatasets process completes.
