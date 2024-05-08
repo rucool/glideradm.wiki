@@ -71,6 +71,7 @@ The script runs on the [glideradm arctic crontab](https://github.com/rucool/glid
 
     /home/coolgroup/slocum/deployments/YYYY/GLIDER-YYYYmmddTHHMM/config/DATATYPE
 
+This script will skip creating a variable definitions file if it already exists. The script has a -c (--clobber) option to clobber an existing variable definitions file if it already exists.
 
 ### Create the \<dataset /\> XML fragment
 
@@ -87,6 +88,8 @@ Type:
 for usage details.
 
 The script runs on the [glideradm arctic crontab](https://github.com/rucool/glideradm/tree/main/crontabs) and creates all missing <dataset /> XML fragment files for all currently deployed gliders.
+
+The script will skip creating a <dataset /> XML fragement if it already exists. The script has a -c (--clobber) option to clobber an existing <dataset /> XML fragment if it already exists.
 
 ### Update the ERDDAP catalog
 
