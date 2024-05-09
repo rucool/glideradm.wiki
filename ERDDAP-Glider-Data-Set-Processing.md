@@ -79,7 +79,7 @@ Once the ERDDAP NetCDF variable definitions file(s) [have been created](#create-
 
     /home/glideradm/proc/erddap/create_deployment_dataset_xml.sh
 
-This script uses a jinja template and the the variable definitions file to generate the <dataset /> XML fragment suitable for adding to the datastes.xml ERDDAP catalog.
+This script uses a jinja template and the the variable definitions file to generate the <dataset /> XML fragment suitable for adding to the datastes.xml ERDDAP catalog. 
 
 Type:
 
@@ -87,9 +87,23 @@ Type:
 
 for usage details.
 
+The python package that creates the XML files is located at:
+
+    /home/glideradm/code/ets
+
+and contains a file:
+
+    /home/glideradm/code/ets/src/ioos_categories.yml
+
+This file contains variable names mapped to their respective [IOOS category](https://coastwatch.pfeg.noaa.gov/erddap/download/setupDatasetsXml.html#ioos_category) as defined by ERDDAP. When a new variable is added to a NetCDF file, the variable name and the ioos category should be added so that the correct category is specified in the XML markup as a variable attribute, i.e.:
+
+    VARIABLE_NAME:ioos_category = "CATEGORY"
+
 The script runs on the [glideradm arctic crontab](https://github.com/rucool/glideradm/tree/main/crontabs) and creates all missing <dataset /> XML fragment files for all currently deployed gliders.
 
 The script will skip creating a <dataset /> XML fragement if it already exists. The script has a -c (--clobber) option to clobber an existing <dataset /> XML fragment if it already exists.
+
+
 
 ### Update the ERDDAP catalog
 
